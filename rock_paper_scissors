@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int userChoice, computerChoice;
+    int userScore = 0, compScore = 0;
+
+    srand(time(0));
+
+    printf("=== Rock, Paper, Scissors (Multiple Rounds) ===\n");
+
+    while (1) {
+        printf("\n1. Rock\n2. Paper\n3. Scissors\n4. Exit Game\n");
+        printf("Enter your choice (1-4): ");
+        scanf("%d", &userChoice);
+
+        if (userChoice == 4) {
+            printf("\nFinal Score -> You: %d | Computer: %d\n", userScore, compScore);
+            printf("Thanks for playing!\n");
+            break;
+        }
+
+        if (userChoice < 1 || userChoice > 4) {
+            printf("Invalid choice! Please select 1 to 4.\n");
+            continue;
+        }
+
+        computerChoice = (rand() % 3) + 1;
+        printf("Computer chose: %d\n", computerChoice);
+
+        if (userChoice == computerChoice) {
+            printf("Result: It's a Draw!\n");
+        } else if ((userChoice == 1 && computerChoice == 3) ||
+                   (userChoice == 2 && computerChoice == 1) ||
+                   (userChoice == 3 && computerChoice == 2)) {
+            printf("Result: You Win this round!\n");
+            userScore++;
+        } else {
+            printf("Result: Computer Wins this round!\n");
+            compScore++;
+        }
+
+        printf("Current Score -> You: %d | Computer: %d\n", userScore, compScore);
+    }
+
+    return 0;
+}
